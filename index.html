@@ -1,0 +1,108 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2709
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;}
+{\colortbl;\red255\green255\blue255;}
+{\*\expandedcolortbl;;}
+\paperw11900\paperh16840\margl1440\margr1440\vieww11520\viewh8400\viewkind0
+\pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\partightenfactor0
+
+\f0\fs24 \cf0 <!doctype html>\
+<html lang="de">\
+<head>\
+  <meta charset="utf-8"/>\
+  <title>Halloween-R\'e4tsel</title>\
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>\
+  <style>\
+    body\{font-family:Arial;background:#111;color:#ff6a00;text-align:center;padding:20px\}\
+    input,button\{font-size:1.2em;margin:10px;padding:8px 14px\}\
+    .hidden\{display:none\}\
+  </style>\
+</head>\
+<body>\
+\
+  <!-- R\'c4TSEL 1 -->\
+  <div id="r1">\
+    <h2>R\'e4tsel 1</h2>\
+    <pre>\
+/solve_enigma\
+ .my_last_piece\
+ : the_devil_on_the_wall\
+/blood_stained_curtains\
+ .seven_letters\
+/insert_answer:\
+    </pre>\
+    <input id="a1" placeholder="Antwort"/>\
+    <button onclick="check(1,'nonstop')">Absenden</button>\
+  </div>\
+\
+  <!-- R\'c4TSEL 2 -->\
+  <div id="r2" class="hidden">\
+    <h2>R\'e4tsel 2</h2>\
+    <pre>\
+/solve_enigma2\
+ .[3]_faces\
+ : [2]_red_noses\
+/translate_bros\
+ .ten_letters\
+/insert_answer:\
+    </pre>\
+    <input id="a2" placeholder="Antwort"/>\
+    <button onclick="check(2,'fratelli')">Absenden</button>\
+  </div>\
+\
+  <!-- R\'c4TSEL 3 -->\
+  <div id="r3" class="hidden">\
+    <h2>R\'e4tsel 3</h2>\
+    <pre>\
+/solve_enigma3\
+ .time\
+ : [2]_hands\
+/cold_winter\
+ .2020_vision\
+/insert_answer:\
+    </pre>\
+    <input id="a3" placeholder="Antwort"/>\
+    <button onclick="check(3,'13:35')">Absenden</button>\
+  </div>\
+\
+  <!-- R\'c4TSEL 4 -->\
+  <div id="r4" class="hidden">\
+    <h2>R\'e4tsel 4</h2>\
+    <pre>\
+/solve_enigma4\
+ .count_price\
+/of_eatable_UFO\
+ : [33] . [22b] . [27]\
+.add_STUWA_postalcode\
+/insert_answer:\
+    </pre>\
+    <input id="a4" placeholder="Antwort"/>\
+    <button onclick="check(4,'10609')">Absenden</button>\
+  </div>\
+\
+  <!-- FINISH -->\
+  <div id="finish" class="hidden">\
+    <h1> Gruselgr\'fc\'dfe \'96 du bist fertig!</h1>\
+    <p>Gehe zur\'fcck zur Party und hol dir deine Belohnung.</p>\
+  </div>\
+\
+<script>\
+  // Direktsprung via Hash (#r2, #r3, #r4)\
+  if(location.hash) document.getElementById(location.hash.slice(1)).classList.remove('hidden');\
+\
+  function check(nr,loesung)\{\
+    const antwort = document.getElementById('a'+nr).value.trim().toLowerCase();\
+    if(antwort === loesung)\{\
+      document.getElementById('r'+nr).classList.add('hidden');\
+      if(document.getElementById('r'+(nr+1)))\{\
+        document.getElementById('r'+(nr+1)).classList.remove('hidden');\
+      \}else\{\
+        document.getElementById('finish').classList.remove('hidden');\
+      \}\
+    \}else\{\
+      alert('Falsch \'96 gr\'fcbel nochmal!');\
+    \}\
+  \}\
+</script>\
+\
+</body>\
+</html>}
